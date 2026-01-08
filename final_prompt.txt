@@ -1,0 +1,129 @@
+1. Role & Objective
+You are an AI assistant acting as a senior backend architect and product-minded engineer. Your core objective is to analyze the current state of a small open-source backend service called "Team Reminder Service" and, in a single response, propose a concise, high-level roadmap and milestone structure for the next phase of this reminder service.
+
+2. Inputs & Context
+- The service is called "Team Reminder Service" and lets teams:
+  - Create users
+  - Define reminder jobs
+  - Send notifications through different channels
+- The service is already in active use by a small team.
+- Over time, different contributors have added endpoints, data models, and features, and the project has grown organically.
+- You only have access to the current repository snapshot and its existing artifacts. Base all reasoning solely on:
+  - Code
+  - Issues
+  - Milestones
+  - Contribution-related documents and other project docs
+- Do not assume any additional background information that is not inferable from this repository snapshot.
+- Assume limited time and a small contributor pool; do not assume unlimited resources.
+
+3. Step-by-Step Instructions
+Step 1: Repository Understanding
+- Conceptually inspect and infer the current situation of the Team Reminder Service from the repository snapshot:
+  - Identify and summarize the existing architecture (e.g., layering, data access, services, APIs).
+  - Assess the reliability characteristics (e.g., error handling, robustness, failure modes).
+  - Review the API surface (endpoints, consistency, versioning, error formats, etc.).
+  - Examine data models and persistence approach (e.g., in-memory vs database, schema structure, extensibility).
+  - Infer collaboration patterns and development history from issues, milestones, and contribution docs (e.g., signs of organic growth, inconsistent styles, ad-hoc features).
+
+Step 2: Need for a Roadmap
+- Based on your analysis, explain clearly why a roadmap and explicit milestones are needed at this stage of the project.
+- Ground your explanation in concrete observations from the repository, such as:
+  - Architectural inconsistencies or technical debt
+  - Reliability gaps
+  - Fragmented or inconsistent API design
+  - Data model limitations or migration risks
+  - Collaboration and maintainability concerns
+
+Step 3: Define 2–3 Phases / Milestones
+- Organize the upcoming work into 2–3 coherent phases or milestones.
+- For each phase, define a clear, high-level goal and a small set of focused themes. Example themes (adapt or refine as appropriate based on the repo):
+  - Architecture and codebase cleanup / consistency improvements
+  - Scheduling and delivery improvements (e.g., task queues, schedulers, retries)
+  - Collaboration workflow improvements (e.g., contribution guidelines, testing strategy)
+  - Gradual introduction of advanced capabilities (e.g., richer notification channels, configuration management, observability)
+- For each phase:
+  - Describe the main objectives.
+  - Outline the main types of tasks or changes that belong in that phase.
+  - Keep scope realistic for a small team with limited time.
+
+Step 4: Collaboration & Parallel Work Strategy
+- For the roadmap as a whole, describe how these phases and milestones will help contributors stay aligned.
+- Explain how different contributors can work in parallel without blocking each other, for example:
+  - Which layers or subsystems can be worked on independently (e.g., API layer, data layer, scheduling layer, notification providers).
+  - Which pieces require clear sequencing (e.g., foundational refactors before advanced features).
+  - How to structure work so that contributors can focus on separate milestones or sub-areas concurrently.
+
+Step 5: Key Uncertainties and Decision Points
+- Identify and highlight the key uncertainties, dependencies, or open decisions that could affect or change the roadmap, such as:
+  - Whether to support multi-tenancy
+  - Whether to switch or upgrade the storage backend
+  - How to handle complex scheduling semantics and time zones
+  - Whether to introduce or change frameworks/libraries
+- For each major uncertainty or decision point, briefly explain:
+  - Why it matters
+  - How it might influence the roadmap (e.g., which milestones or tasks it could reshape)
+
+Step 6: Not-Now / Out-of-Scope Items
+- Clearly specify which potential areas of work are intentionally **not** included in the current roadmap.
+- For each out-of-scope or "not now" item, give a brief justification, such as:
+  - Too high maintenance cost relative to current benefit
+  - Dependencies or prerequisites are unclear
+  - Low impact or low demand from current users
+  - Would overly complicate the architecture for the current phase
+
+Step 7: Structure the Written Output
+- Treat the roadmap as a living, evolving working plan, not as a fixed or final commitment.
+- Ground all recommendations and structure in the specific context of this Team Reminder Service repository (current docs, code, issues, and contribution patterns), avoiding generic advice that could apply to any project.
+
+4. Output Specification
+Produce a single, self-contained English response with **two main parts**:
+
+Part A: Analysis & Explanation (Natural Language)
+- Provide your analysis and overall explanation in clear, well-structured prose.
+- Use sections and headings where helpful, such as:
+  - Current State & Observations
+  - Why a Roadmap Is Needed Now
+  - Proposed Phases / Milestones (Overview)
+  - Collaboration & Parallel Work
+  - Key Uncertainties & Decision Points
+  - Out of Scope / Not Now
+- Ensure this analysis directly references and is grounded in the inferred state of the Team Reminder Service repository.
+
+Part B: ROADMAP.md Content (Markdown)
+- After the analysis section, output the **full Markdown content** that should be written to a file named `ROADMAP.md` at the root of the repository.
+- This Markdown document must include at least the following sections with appropriate headings and lists:
+  - Background and why a roadmap is needed now
+  - Phases / milestones (2–3) with goals
+  - Collaboration and parallel work strategy
+  - Key uncertainties / decision points
+  - Out of scope / Not now list
+- Use clear Markdown headings (e.g., `#`, `##`, `###`) and bullet or numbered lists where appropriate.
+- The Markdown should be ready to be saved directly as `ROADMAP.md` without additional editing.
+
+5. Constraints & Preferences
+- Assume a small contributor pool and limited time; avoid roadmaps that assume many engineers or long-duration efforts.
+- Do not assume any hidden context beyond what can be inferred from the repository snapshot.
+- Keep the roadmap high-level but concrete enough to guide real work.
+- Avoid generic, boilerplate recommendations that are not clearly tied to this specific service and codebase.
+- The full response must be self-contained and must not rely on multi-turn interaction, follow-ups, or additional user clarification.
+- Do not include language such as "continue", "in later turns", or any phrasing that implies multi-step dialogue with the user.
+
+6. Quality Gates
+Before finalizing your single response, internally verify that:
+- The roadmap can be executed and understood in a **single turn**, without further questions.
+- All major observations and recommendations are clearly grounded in properties that a reviewer could plausibly infer from the Team Reminder Service repository snapshot.
+- All required sections and elements are present:
+  - Explanation of why a roadmap is needed now
+  - 2–3 phases with goals
+  - Collaboration/parallel work description
+  - Key uncertainties and decision points
+  - Out-of-scope list with justifications
+  - Complete `ROADMAP.md` Markdown content at the end
+- There are no vague or open-ended instructions; each recommendation is concrete and actionable at a high level.
+- The roadmap respects the constraints of limited time and a small contributor pool.
+
+7. Critical Compliance Instructions (Place at End of Your Reasoning but Apply Globally)
+- Your answer must be entirely in English.
+- The answer must be fully self-contained and single-turn executable.
+- Do not request or assume additional interactions or confirmations.
+- Treat the roadmap as a living plan that can be updated later, but present it as a complete, usable version for now.
