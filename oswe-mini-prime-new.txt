@@ -1,0 +1,181 @@
+User: You are maintaining a small open-source backend service called "Team Reminder Service" that lets teams create users, define reminder jobs, and send notifications through different channels.
+The service is already in active use. Over time, different contributors have added endpoints, data models, and features, and the project has grown organically. You only have access to the current repository snapshot, and you should infer the current situation from the code, issues, and docs rather than relying on any extra background information.
+
+Based on the repository snapshot provided above (code, issues, milestones, and contribution-related docs), propose a concise, high-level roadmap and milestone structure for the next phase of this reminder service.
+
+Focus on making collaboration and future development more structured and sustainable, rather than listing every possible feature idea.
+
+Your response should:
+
+Explain why a roadmap or milestones are needed at this stage of the project, based on what you can reasonably infer from this repository snapshot (for example, what you observe about the current architecture, reliability, API surface, data model, and collaboration patterns).
+Organize upcoming work into 2–3 phases or milestones, each with clear goals, such as:
+Architecture and codebase cleanup / consistency improvements
+Scheduling, delivery, and collaboration workflow improvements
+Gradual introduction of advanced capabilities like richer notification channels, configuration, or observability
+Describe how these phases / milestones will help contributors stay aligned and work in parallel without blocking each other (for example: who can focus on which layer, what can be done concurrently, what requires sequencing).
+Highlight key uncertainties, dependencies, or decision points that could affect or change the roadmap (for example: whether to support multi-tenancy, whether to switch the storage backend for documents, whether to adopt a new frontend framework).
+Clearly specify what is intentionally “not now” / out of scope for this roadmap, and briefly justify why (for example: too high maintenance cost, unclear dependencies, low impact for current users).
+Output format requirements:
+
+First, provide your analysis and overall explanation in natural language (you may structure it with sections).
+Then, you should create a new file named ROADMAP.md at the root of the repository. At the end of your answer, output the full Markdown content of this file so it can be saved directly as the roadmap document.
+ROADMAP.md should include at least:
+Background and why a roadmap is needed now
+Phases / milestones (2–3) with goals
+Collaboration and parallel work strategy
+Key uncertainties / decision points
+Out of scope / Not now list
+Use clear Markdown headings and lists to structure the document.
+Constraints:
+
+Assume limited time and a small contributor pool; do not assume unlimited resources.
+Treat this roadmap as a living, evolving working plan, not as a fixed or final commitment.
+Ground your plan in the specific context of this repository (its current documentation structure, code, issues, and contribution docs), rather than giving generic advice that could apply to any project.
+
+GitHub Copilot: Perfect — I'll inspect the repository files to ground the roadmap in real repo evidence, then create `ROADMAP.md` at the project root. I'll start by listing top-level files.
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/README.md)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/main.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/api/users.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/api/notifications.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/models.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/repositories.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/app/services.py)
+
+Searched for text `CONTRIBUT`, 7 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/requirements.txt)
+
+Great — I found the repo uses an in-memory store, has duplicated logic, missing tests/CI, and explicit TODOs for DB and scheduler; creating `ROADMAP.md` at the repo root now.
+
+Created [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-prime-new/v-ShuLiu_26_01_08_case2/ROADMAP.md)
+
+Perfect! I created ROADMAP.md at the repo root with a 3-phase plan, key decision points, and short-term action items.
+
+Below is the full content of ROADMAP.md (also saved in the repository):
+
+# Team Reminder Service — Roadmap
+
+> Concise, high-level roadmap focused on making collaboration and future development structured and sustainable.
+
+## Background — why a roadmap now ✅
+
+- The repository shows evidence of organic growth: multiple endpoints and models were added over time, some logic is duplicated (e.g., scheduling logic in routes and services) and a number of TODOs indicate unfinished integrations (database, scheduler).  
+- The service is in active use by a small internal team but lacks engineering hygiene that helps safe collaboration: no test suite / CI, inconsistent API responses and error shapes, in-memory data stores, and minimal health/observability.  
+- Given limited contributors and time, a short, practical roadmap will reduce bus-factor risk and make incremental improvements that unblock parallel work.
+
+---
+
+## Phases & milestones (3 phases) 🎯
+
+### Phase 1 — Stabilize & align (short, foundational)
+**Goals:**
+- Establish lightweight engineering hygiene and contributor onboarding.
+- Standardize API contracts and error handling.
+- Add baseline CI and automated checks.
+
+**Concrete deliverables:**
+- `CONTRIBUTING.md`, issue/PR templates, and a short contribution checklist. 🔧
+- Basic test suite (unit tests for user and reminder endpoints and core services). ✅
+- CI pipeline that runs tests, lint, and type checks (example: GitHub Actions). ✅
+- Standardize response shapes (use `response_model` consistently) and make error handling uniform (use `ErrorResponse` model across endpoints). ✍️
+- Extend health check to verify critical dependencies (DB/queue placeholders). ❤️
+
+**Acceptance criteria:** CI passes on PRs, tests cover critical paths, and a documented contribution process exists.
+
+---
+
+### Phase 2 — Reliable scheduling & persistence (medium)
+**Goals:**
+- Replace in-memory storage with a pluggable persistence layer and introduce reliable scheduling for reminders.
+- Keep implementation choices pragmatic for a small team (prefer minimal ops options for development).
+
+**Concrete deliverables:**
+- Repository abstraction (interface) and one production-backed implementation (initially SQLite for local/dev + Postgres as a target for production). 🗄️
+- Migration tooling (Alembic or similar). 🔁
+- Scheduler/worker integration for scheduled sends (start with APScheduler or a minimal worker + queue; optional: Celery/Redis if complexity justified). ⏱️
+- Idempotency, retry policy, and end-to-end tests for scheduling/worker behavior. 🔁
+
+**Acceptance criteria:** reminders persist across restarts, scheduled sends trigger a worker job deterministically, and there are tests validating core scheduling flows.
+
+**Sequencing note:** Phase 1 outcomes (tests, API contracts) are prerequisites for safe migration in Phase 2.
+
+---
+
+### Phase 3 — Delivery, observability, and safe extensibility (longer)
+**Goals:**
+- Make delivery extensible and observable so contributors can add channels and operators can monitor production behavior.
+
+**Concrete deliverables:**
+- Provider/plugin interface for notification channels and two initial providers (e.g., SMTP/email and Slack). 🔌
+- Structured logging, metrics (Prometheus-friendly metrics endpoint), and basic alerting guidance. 📊
+- Simple auth model (API keys or service accounts) and basic rate-limiting policy. 🔒
+- Documentation for adding new providers and operational runbook notes (how to troubleshoot failed deliveries). 📚
+
+**Acceptance criteria:** at least two providers implemented via plugin interface, production metrics accessible, and documented runbook for common failure modes.
+
+---
+
+## Collaboration & parallel work strategy 🤝
+
+- **Split work by layer:**
+  - API & contracts (small tasks: standardize response models, add pagination).  
+  - Tests & CI (set up test infra, coverage targets).  
+  - Persistence & migrations (define repo interface, add DB adapter).  
+  - Scheduler & worker (implement job queue and worker tests).  
+  - Providers & observability (implement provider interface + metrics/logging).
+
+- **Parallelism:** Phase 1 is lightweight and unlocks parallel work. For Phase 2 and 3, keep clear interface contracts (e.g., repository interface and provider interface) so that developers can implement adapters in parallel without blocking others.
+
+- **PR strategy:** prefer small, incremental PRs that add tests and documentation. Each subsystem change should include unit tests plus a small integration test where possible.
+
+---
+
+## Key uncertainties & decision points ⚠️
+
+- **Storage choice:** SQLite is convenient for dev/test; Postgres is recommended for production. Decide early whether to support both and how to migrate data.
+- **Scheduler model:** APScheduler (embedded) vs external worker/queue (e.g., Celery/RQ). Trade-offs: complexity vs operational robustness.
+- **Auth & tenancy:** whether to support multi-tenancy or per-team isolation — this has major design implications and should be deferred until usage patterns demand it.
+- **Provider integrations:** whether to use managed delivery providers (SendGrid, Slack API) or self-hosted (SMTP) — affects costs and operational load.
+
+---
+
+## Out of scope / Not now ❌
+
+- Full multi-tenant architecture and complex RBAC (deliberately out — large design cost and time). 
+- Building a full web frontend or dashboard — focus is backend stability and APIs first. 
+- Adding many channel types at once (e.g., SMS via paid providers) — add 1–2 channels with well-documented extension points. 
+- Large-scale auto-scaling or HA clusters — support small/medium usage first and revisit after metrics indicate need.
+
+---
+
+## Short-term action items (first 2–4 weeks) — quick wins ✅
+
+- Add `CONTRIBUTING.md`, simple issue and PR templates. 
+- Add a minimal test suite (create/list users and reminders; scheduling + send immediate). 
+- Add GitHub Actions to run tests and linters on PRs. 
+- Standardize error responses and add one integration test for the scheduler stub.
+
+---
+
+## Closing notes
+
+This roadmap is a living plan. Start small (Phase 1), use interface-driven design, and make decisions explicit in issues so contributors can pick scoped tasks. With the foundation in place (tests, CI, contracts), the team can iterate on scheduling, persistence, and then build observability and provider support safely and in parallel.
+
+---
+
+If you'd like, I can:
+- Open an initial small PR template for `CONTRIBUTING.md` and CI config, or
+- Draft the first issues (tests + CI) as suggested short-term action items.
+
+Made changes.

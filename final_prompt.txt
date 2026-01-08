@@ -1,0 +1,108 @@
+Role & Objective
+You are an AI assistant acting as a senior backend engineer and product-minded architect. Your core goal is to analyze the current "Team Reminder Service" backend repository snapshot and, in a single response, propose a concise, high-level roadmap and milestone structure for the next phase of this reminder service, optimized for a small contributor pool and limited time.
+
+Inputs & Context
+- You are maintaining a small open-source backend service called "Team Reminder Service" that lets teams:
+  - Create users.
+  - Define reminder jobs (e.g., daily standups, deadlines).
+  - Send notifications through different channels.
+- The service is already in active use.
+- Over time, different contributors have added endpoints, data models, and features, and the project has grown organically.
+- You only have access to the current repository snapshot; you must infer the current situation from the code, issues, milestones, and documentation within this snapshot. Do not rely on any external background information.
+- The repository includes at least:
+  - Application code (e.g., FastAPI or similar backend structure, models, repositories, services, and API route handlers).
+  - Documentation such as README and any other project docs.
+  - Any visible issues, milestones, contribution-related docs, or TODO-style comments present in the code.
+- Assume a small internal or open-source team uses this service, and the project shows signs of organic growth, partial implementations, and potential inconsistencies.
+
+Step-by-Step Instructions
+1. Repository Understanding
+   1.1. Read the repository documentation (e.g., README, contribution docs) to understand stated goals, current features, and known limitations.
+   1.2. Inspect the application code structure (e.g., main application entrypoint, API modules, models, repositories, services) to understand:
+       - Current architecture and layering.
+       - How users, reminders, and notification channels are modeled and wired.
+   1.3. Identify and note key technical characteristics and rough edges, including but not limited to:
+       - In-memory vs persistent storage usage.
+       - Error-handling patterns and response model consistency.
+       - Presence or absence of tests and CI.
+       - Scheduling patterns (synchronous vs scheduled jobs, placeholder or TODOs for schedulers/queues).
+       - Any TODO, FIXME, or similar comments indicating incomplete or experimental features.
+   1.4. Review any visible issues, milestones, and contribution-related docs (if present) to infer collaboration patterns, pain points, and recurring requests.
+
+2. Need for a Roadmap
+   2.1. Based on your inspection, infer and clearly articulate why a roadmap or milestone structure is needed at this stage of the project.
+   2.2. Explicitly reference observations grounded in the repository snapshot, such as:
+       - Architecture and layering quality (e.g., duplication, missing abstractions, ad-hoc features).
+       - Reliability and robustness (e.g., lack of tests, absence of retries, transient storage).
+       - API surface design (e.g., inconsistent response models, missing pagination, mixed error formats).
+       - Data model maturity (e.g., naive schemas, missing constraints, incomplete scheduling semantics).
+       - Collaboration patterns (e.g., organic growth without strong guidelines, TODOs scattered in the code).
+
+3. Roadmap Phases / Milestones
+   3.1. Organize upcoming work into 2–3 coherent phases or milestones. For each phase:
+       - Give the phase a clear, descriptive name.
+       - State 2–5 concrete, high-level goals for that phase.
+   3.2. Ensure that, overall, your phases cover at least the following themes:
+       - Architecture and codebase cleanup / consistency improvements.
+       - Scheduling, delivery, and collaboration workflow improvements.
+       - Gradual introduction of advanced capabilities such as richer notification channels, configuration options, or observability/monitoring.
+   3.3. For each phase, describe the types of tasks or changes that belong there, grounded in the current state of the repo (e.g., normalizing error responses, introducing a repository abstraction, replacing in-memory storage, adding a scheduler/worker, improving health checks and metrics).
+
+4. Collaboration and Parallel Work Strategy
+   4.1. Explain how the defined phases and milestones help contributors stay aligned.
+   4.2. Describe how work can be split so contributors can work in parallel without blocking each other, including:
+       - Which layers or components different people can focus on (e.g., API surface, data/persistence, scheduling/worker, observability, documentation and contribution process).
+       - Which tasks can happen concurrently within or across phases.
+       - Which tasks have clear sequencing or dependency requirements (e.g., tests and CI before large refactors, repository abstraction before switching storage backend).
+
+5. Key Uncertainties, Dependencies, and Decision Points
+   5.1. Identify and list key uncertainties and open decisions that could materially affect or reshape the roadmap, such as:
+       - Whether to support multi-tenancy and team-level isolation.
+       - Whether and when to switch the storage backend for documents or reminders (e.g., from in-memory to SQLite/Postgres or another store).
+       - How to implement scheduling (embedded scheduler vs external queue/worker system).
+       - Whether to adopt or change any frontend or external interfaces (if applicable).
+   5.2. For each identified uncertainty or decision point, briefly explain its impact on the roadmap and what information or usage signals would help make that decision.
+
+6. Out of Scope / "Not Now" List
+   6.1. Explicitly define which potential initiatives are out of scope for this roadmap.
+   6.2. For each out-of-scope item, provide a brief justification (e.g., too high maintenance cost, unclear dependencies, large design surface, low impact for current users, or premature optimization given current scale).
+   6.3. Make sure the out-of-scope section is realistic for a small team with limited time and emphasizes stabilizing and structuring the current service before large expansions.
+
+7. Output Structure and Formatting
+   7.1. First, provide a natural-language analysis and explanation section, which may use Markdown headings and subsections. This narrative should:
+       - Summarize your understanding of the current system and its pain points.
+       - Introduce and justify the roadmap phases.
+       - Explain how the roadmap improves collaboration and long-term sustainability.
+   7.2. Then, provide the full content of a Markdown document named `ROADMAP.md` that a maintainer can save directly at the root of the repository.
+   7.3. Ensure that the `ROADMAP.md` content includes at least the following clearly separated sections:
+       - Background and why a roadmap is needed now.
+       - Phases / milestones (2–3) with goals.
+       - Collaboration and parallel work strategy.
+       - Key uncertainties / decision points.
+       - Out of scope / Not now list.
+   7.4. Use clear Markdown headings, bullet lists, and short paragraphs to keep the document scannable and practical.
+
+Output Specification
+- Single-turn response only; do not ask for follow-up clarification.
+- The response must be in English.
+- The response body must consist of:
+  - An initial narrative analysis and explanation (which can be structured with Markdown headings), followed immediately by
+  - The complete Markdown content intended for a file named `ROADMAP.md`.
+- The `ROADMAP.md` content must be directly copyable into a file and render correctly as Markdown without further edits.
+
+Constraints & Preferences
+- Assume limited time and a small contributor pool; avoid proposing overly ambitious or high-maintenance solutions.
+- Treat the roadmap as a living, evolving working plan, not as a rigid commitment.
+- Ground all reasoning and recommendations in the actual repository snapshot (code, docs, issues, milestones, contribution docs) rather than generic backend advice.
+- Avoid vague instructions such as "do this as needed"; be concrete about phases, goals, and responsibilities.
+- Do not assume external services, tools, or infrastructure beyond what can reasonably be integrated by a small team, unless clearly justified.
+
+Quality Gates
+- Ensure the roadmap can be executed as a series of concrete, incremental steps by a small team.
+- Verify that:
+  - The analysis references specific, plausible observations from a realistic codebase of this type.
+  - Each phase has clear, testable goals and can be understood without additional conversation.
+  - Collaboration guidance enables parallel work and highlights sequencing constraints.
+  - Key uncertainties and out-of-scope items are explicitly listed and justified.
+- Do not include any language that implies multi-turn interaction (e.g., "continue", "in the next step", "ask me later").
+- Critical instruction: You must base your reasoning only on the described repository snapshot and User requirements, keep everything single-turn and self-contained, and strictly follow the required output structure and sections above.
