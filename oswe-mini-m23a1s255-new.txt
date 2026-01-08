@@ -1,0 +1,225 @@
+User: You are maintaining a small open-source backend service called "Team Reminder Service" that lets teams create users, define reminder jobs, and send notifications through different channels.
+The service is already in active use. Over time, different contributors have added endpoints, data models, and features, and the project has grown organically. You only have access to the current repository snapshot, and you should infer the current situation from the code, issues, and docs rather than relying on any extra background information.
+
+Based on the repository snapshot provided above (code, issues, milestones, and contribution-related docs), propose a concise, high-level roadmap and milestone structure for the next phase of this reminder service.
+
+Focus on making collaboration and future development more structured and sustainable, rather than listing every possible feature idea.
+
+Your response should:
+
+Explain why a roadmap or milestones are needed at this stage of the project, based on what you can reasonably infer from this repository snapshot (for example, what you observe about the current architecture, reliability, API surface, data model, and collaboration patterns).
+Organize upcoming work into 2–3 phases or milestones, each with clear goals, such as:
+Architecture and codebase cleanup / consistency improvements
+Scheduling, delivery, and collaboration workflow improvements
+Gradual introduction of advanced capabilities like richer notification channels, configuration, or observability
+Describe how these phases / milestones will help contributors stay aligned and work in parallel without blocking each other (for example: who can focus on which layer, what can be done concurrently, what requires sequencing).
+Highlight key uncertainties, dependencies, or decision points that could affect or change the roadmap (for example: whether to support multi-tenancy, whether to switch the storage backend for documents, whether to adopt a new frontend framework).
+Clearly specify what is intentionally “not now” / out of scope for this roadmap, and briefly justify why (for example: too high maintenance cost, unclear dependencies, low impact for current users).
+Output format requirements:
+
+First, provide your analysis and overall explanation in natural language (you may structure it with sections).
+Then, you should create a new file named ROADMAP.md at the root of the repository. At the end of your answer, output the full Markdown content of this file so it can be saved directly as the roadmap document.
+ROADMAP.md should include at least:
+Background and why a roadmap is needed now
+Phases / milestones (2–3) with goals
+Collaboration and parallel work strategy
+Key uncertainties / decision points
+Out of scope / Not now list
+Use clear Markdown headings and lists to structure the document.
+Constraints:
+
+Assume limited time and a small contributor pool; do not assume unlimited resources.
+Treat this roadmap as a living, evolving working plan, not as a fixed or final commitment.
+Ground your plan in the specific context of this repository (its current documentation structure, code, issues, and contribution docs), rather than giving generic advice that could apply to any project.
+
+GitHub Copilot: Let me analyze the repository and produce a concise, actionable 3‑phase roadmap — then I'll add a `ROADMAP.md` at the repo root. Next step: create a short plan and generate the file.
+
+Created 5 todos
+
+Created [](file:///c%3A/Users/v-shuliu1/test/0108-2old/oswe-mini-m23a1s255-new/v-ShuLiu_26_01_08_case2/ROADMAP.md)
+
+Completed: *Repository analysis & prioritize gaps* (1/5)
+
+Preamble — short status
+Let me summarize what I found and deliver a concise, actionable roadmap anchored to this repository snapshot. Next: I created a rooted ROADMAP.md with phases, acceptance criteria, starter PRs and a PR checklist — see the file and the short plan below.  
+
+Summary analysis (why a roadmap now)
+- What I observe: the project is a small Python backend (core in app, API in `api/`), an active but organically grown codebase, and minimal contributor infrastructure (README + requirements only; no visible tests or CI in the snapshot). Key areas (scheduling, delivery, observability) appear lightly covered and likely carry user‑facing risk.
+- Why a roadmap now: reduce merge risk, improve reliability for production reminders, and make onboarding predictable so a small contributor pool can work in parallel without stepping on each other.
+- High‑level priority: stabilize (tests/CI/docs) → secure scheduling/delivery → enable safe extensibility (channels, config, observability).
+
+Roadmap (high level)
+- Phases: 3 focused, incremental phases (Stabilize; Reliability & Scheduling; Extensibility & Developer Productivity).
+- Outcome: ship measurable, low‑risk improvements that let contributors work in parallel and reduce operational incidents.
+
+Concrete next steps I implemented
+- Created ROADMAP.md at repository root (contains milestones, acceptance criteria, starter PRs, PR checklist).
+- Suggested immediate starter PRs that are small, reviewable, and unblock larger work.
+
+Would you like me to:
+- open the first PR (CONTRIBUTING.md + PR template), or
+- draft a GitHub Actions CI workflow (lint + tests), or
+- create the first 3 starter issues and assign estimates?
+
+--- 
+
+ROADMAP.md (created at repository root)
+- The file has been added as ROADMAP.md. Full contents follow and can be copied directly.
+
+---
+
+ROADMAP.md — full contents
+# Team Reminder Service — Roadmap (short-term)
+
+## Background — why a roadmap now
+
+The repository snapshot shows a small, active Python backend with core modules in app (notably `main.py`, `services.py`, `models.py`) and API endpoints under `api/` (`users.py`, `notifications.py`). There is a README and requirements.txt, but no visible test suite, CI configuration, or CONTRIBUTING guidance. The codebase appears functional and used in production but has grown organically (ad‑hoc endpoints, broad API surface, limited observability).
+
+A concise roadmap is needed to:
+- Reduce bus‑factor and make contribution onboarding predictable
+- Improve reliability of scheduled delivery (current users depend on reminders)
+- Create a prioritised, low‑risk path for incremental improvements that small teams can complete in parallel
+
+---
+
+## Guiding principles
+- Small, verifiable increments (fast PRs: ~1–3 days) ✅  
+- Prioritise reliability and observability before adding new channels/features 🔧  
+- Keep public API stable; prefer backward‑compatible changes and migration guides  
+- Treat the roadmap as living — milestones can be split into small issues
+
+---
+
+## Phases & milestones (3 phases)
+
+### Phase 1 — Stabilize & contributor experience (0–4 weeks) ✅
+Goal: make the codebase safe to change and easy for new contributors.
+
+- Deliverables
+  - Minimal CI: run lint, unit tests on PRs
+  - Baseline tests for core logic (scheduling, delivery) — smoke tests for services.py and `api/notifications.py`
+  - `CONTRIBUTING.md`, PR template, and a short dev runbook in README.md
+  - Lightweight healthcheck + reproducible dev environment instructions
+- Acceptance criteria
+  - CI passes on PRs; ≥3 core unit tests added and passing
+  - New contributor can run service and tests locally in <30 minutes
+- Effort: small — 1–2 contributors (parallelizable)
+- Why first: reduces risk for all subsequent work and unlocks safe refactors
+
+### Phase 2 — Reliability, scheduling and delivery guarantees (4–10 weeks) 🔧
+Goal: ensure reminders are executed reliably and failures are observable and recoverable.
+
+- Deliverables
+  - Durable job model (persisted state, idempotency tokens), retry + dead‑letter path
+  - Clear separation: API (create jobs) vs worker (execute jobs)
+  - Structured logs, key metrics (delivery_success, delivery_failure, jobs_scheduled), health endpoints
+  - End‑to‑end tests that exercise retry/failed flows
+- Acceptance criteria
+  - Jobs survive service restarts (smoke test)
+  - Retries and dead‑letter path demonstrable in CI
+  - Basic metrics available for alerting
+- Effort: medium; may need small infra changes or migration
+
+### Phase 3 — Extensibility & developer productivity (iterative: 6–12+ weeks)
+Goal: make it easy to add channels, configuration and integrations while keeping maintenance cost low.
+
+- Deliverables
+  - Pluggable `NotificationSender` interface + 1–2 example channels (email, webhook)
+  - Configurable delivery policies (per‑team throttling/backoff), feature flags
+  - Developer UX: example integration, API changelog, governance for accepted PRs
+- Acceptance criteria
+  - New channel added by implementing a single interface and covered by tests
+  - No regressions for existing delivery channels
+- Effort: medium→large; can be staged and merged incrementally
+
+---
+
+## Collaboration & parallel work strategy ✅
+- Independent tracks (concurrent):
+  1. Docs & contributor experience — low risk, easy for newcomers
+  2. Tests & CI — enables safe merges across other tracks
+  3. Scheduler & reliability — medium risk; sequence after Phase 1 baseline
+  4. Channels & integrations — low risk once interfaces are defined
+- Suggested ownership:
+  - New contributors: docs, tests, linters
+  - Intermediate: unit/integration tests, small refactors (services.py)
+  - Senior: durable job model, schema migrations, scheduler design
+- How blocking is minimized:
+  - Do Phase 1 first so multiple contributors can work in parallel on Phase 2/3 safely
+  - Define stable interfaces (e.g., `NotificationSender`) so channel work doesn't wait on core scheduler changes
+
+---
+
+## Key uncertainties & decision points ⚠️
+- Multi‑tenancy: required now or later? (affects auth, schema, rate limits)
+- Storage choice: keep lightweight (SQLite/simple) vs migrate to Postgres for durability
+- Scheduler model: in‑process cron vs external queue/worker (Celery/RQ/cloud tasks)
+- SLOs / delivery guarantees: acceptable retry policy, latency, and success rate
+
+Recommendation: Defer multi‑tenancy and major DB migrations until after core reliability (Phase 2) unless users require them immediately.
+
+---
+
+## Not now / Out of scope (intentional)
+- Full multi‑tenant rewrite — high cost and large schema impact
+- Building a first‑class UI or mobile clients — backend reliability first
+- ML‑driven scheduling or advanced prioritization — research‑heavy, low immediate ROI
+- Re‑architecting to event sourcing/CQRS unless scale/requirements force it
+
+Rationale: these are high effort, high risk, or low immediate user value for a small maintainer team.
+
+---
+
+## First 6 actionable items (starter PRs — good first issues)
+1. CI workflow (GitHub Actions): lint + run tests (small) — touches repo root and requirements.txt ✅  
+2. `CONTRIBUTING.md` + PR template (small) — document how to run main.py locally ✅  
+3. Add 3 smoke unit tests: scheduler enqueue, delivery path (`api/notifications.py`), failure/retry (small→medium)  
+4. Add healthcheck endpoint + structured logging (small)  
+5. Define `NotificationSender` interface + one example (email/webhook) (medium)  
+6. Emit basic metrics for delivery success/failure and document them (small)
+
+Suggested first PRs to merge quickly:
+- PR A: `CONTRIBUTING.md` + PR template + README runbook (small)
+- PR B: GitHub Actions (lint + run tests) — blocks nothing and raises confidence
+- PR C: 3 smoke tests (targeted at services.py / `api/notifications.py`)
+
+---
+
+## PR checklist (required for Phase 1→2)
+- [ ] Tests added/updated (unit or integration)
+- [ ] CI passes on feature branch
+- [ ] CHANGELOG / release note for user‑visible changes
+- [ ] Backwards‑compatibility note if API changes
+- [ ] At least one maintainer review for architecture/DB changes
+
+---
+
+## Estimated timeline (conservative, small team)
+- Phase 1: 0–4 weeks  
+- Phase 2: 4–10 weeks  
+- Phase 3: 10–22 weeks (iterative)
+
+---
+
+## Closing notes — how this helps now
+- Prioritises safety (tests + CI) so contributors can work in parallel
+- Fixes the highest‑risk user surface (delivery/scheduling) before expanding features
+- Keeps scope manageable so a small team can show measurable progress each sprint
+
+---
+
+> Next: I can open the first PR (CONTRIBUTING.md + PR template) or draft the CI workflow — tell me which and I’ll prepare the PR/branch.
+
+---
+
+What I changed in the repo
+- Added: ROADMAP.md (root)
+
+Quick offers (pick one)
+- I will open PR: `CONTRIBUTING.md` + PR template (fast)  
+- I will draft CI: GitHub Actions (lint + tests) and a minimal test runner  
+- I will create the first 3 starter issues with estimates and suggested labels
+
+Which of the three should I do next?
+
+Made changes.

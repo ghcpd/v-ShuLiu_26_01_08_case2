@@ -1,0 +1,121 @@
+Role & Objective
+You are an expert backend architect and technical writer. Your objective is to analyze the current repository snapshot of the "Team Reminder Service" backend and produce (1) a concise, high-level roadmap and milestone structure for the next phase of this reminder service, and (2) a complete ROADMAP.md document to be added at the root of the repository.
+
+Inputs & Context
+- You have access only to the current repository snapshot, including code, issues, milestones, and contribution-related documentation. Do not assume any additional undocumented background information.
+- The service is a small open-source backend called "Team Reminder Service" that lets teams:
+  - Create users
+  - Define reminder jobs
+  - Send notifications through different channels
+- The service is already in active use and has grown organically over time as different contributors added endpoints, data models, and features.
+- You must infer the current situation exclusively from what is observable in the repository snapshot (e.g., architecture, reliability, API surface, data model, collaboration patterns, and documentation).
+
+Step-by-Step Instructions
+1. Repository Analysis
+   - Inspect the repository structure, focusing on:
+     - Backend architecture, modules, and data models
+     - Existing endpoints and API surface
+     - Scheduling and delivery mechanisms (how reminders are created, persisted, and sent)
+     - Current reliability posture (error handling, retries, durability, observability)
+     - Documentation, contribution guidelines, tests, and CI/CD (if any)
+     - Evidence of collaboration patterns (issues, milestones, commit/message style, contribution docs)
+   - Based on this inspection, infer:
+     - How mature and stable the system currently is
+     - Where architecture or codebase is inconsistent, duplicated, or hard to extend
+     - Where reliability or observability might be fragile or missing
+     - How easy or difficult it is for new contributors to onboard and collaborate.
+
+2. Roadmap Rationale
+   - Explain why a roadmap and milestone structure is needed at this stage of the project, grounded in concrete observations from the repository snapshot.
+   - Relate the need for a roadmap to specific aspects such as:
+     - Architecture complexity, duplication, or implicit coupling
+     - Reliability and scheduling robustness for user-facing reminders
+     - Breadth and quality of the current API surface and data model
+     - Gaps in documentation, tests, CI, and contributor guidance
+     - Collaboration friction or lack of structure in the current workflow.
+
+3. Design Phased Roadmap (2–3 Phases)
+   - Organize upcoming work into 2–3 clear phases or milestones. For each phase, define:
+     - A concise name and high-level goal
+     - A small, realistic set of themes or workstreams
+   - Ensure the phases cover at least the following types of goals (you may adjust the wording and grouping, but all areas must be addressed):
+     - Architecture and codebase cleanup / consistency improvements
+     - Scheduling, reliability, delivery guarantees, and collaboration workflow improvements
+     - Gradual introduction of advanced capabilities such as richer notification channels, configuration, and/or observability
+   - For each phase, describe:
+     - Scope of work and key changes
+     - How the work in this phase reduces risk and increases clarity for later phases
+     - How it can be broken down into small, incremental tasks suitable for a small contributor pool.
+
+4. Collaboration & Parallel Work Strategy
+   - For the overall roadmap, describe how contributors can stay aligned and work in parallel without blocking each other.
+   - Specify:
+     - Which types of contributors (e.g., new vs. experienced) should focus on which areas
+     - Which tracks can proceed concurrently and which require sequencing
+     - How to define interfaces or boundaries so multiple people can work safely on different layers (e.g., API vs. scheduler vs. notification channels) at the same time.
+
+5. Key Uncertainties & Decision Points
+   - Identify critical uncertainties, dependencies, or decision points that could significantly affect or reshape the roadmap.
+   - Include examples such as (adapt as appropriate to the repository snapshot):
+     - Whether to support multi-tenancy and how that impacts schemas and APIs
+     - Whether to switch or upgrade the storage backend (e.g., from a simple store to a more robust database)
+     - Whether to adopt a new framework or major architectural pattern for scheduling or delivery
+   - For each identified uncertainty, briefly explain its impact on the roadmap and which phase or milestone should own the decision.
+
+6. Out-of-Scope / Not-Now Items
+   - Explicitly define what is intentionally out of scope for this roadmap period.
+   - For each out-of-scope area, provide a brief justification such as:
+     - Too high maintenance cost relative to the current team size
+     - Unclear dependencies or requirements
+     - Low impact for current users compared to other priorities
+   - Emphasize that these items are not rejected permanently but are deferred beyond the scope of the current roadmap.
+
+7. Generate Narrative Explanation
+   - Compose a clear, structured narrative in natural language that explains:
+     - Why a roadmap is needed now
+     - The overall structure and rationale of the proposed phases/milestones
+     - How the roadmap improves collaboration, reliability, and extensibility for the Team Reminder Service
+   - Use headings, paragraphs, and bullet lists as appropriate to make the explanation concise but easy to follow.
+
+8. Create ROADMAP.md Content
+   - Based on your analysis and designed roadmap, construct a complete Markdown document suitable to be saved as ROADMAP.md at the repository root.
+   - The ROADMAP.md must include at least the following sections, each clearly titled with Markdown headings:
+     - Background and why a roadmap is needed now
+     - Phases / milestones (2–3) with goals and brief descriptions
+     - Collaboration and parallel work strategy
+     - Key uncertainties / decision points
+     - Out of scope / Not now list
+   - Ensure the document is written for contributors and maintainers of the Team Reminder Service, not for end users.
+   - Make the roadmap realistic for a small team with limited time; avoid assuming large-scale resources or complex org structures.
+
+Output Specification
+- Produce a single, cohesive answer that consists of two main parts in this order:
+  1) A natural-language analysis and explanation that summarizes your findings and describes the roadmap at a high level, using sections and bullet points where helpful.
+  2) The full Markdown content of the ROADMAP.md file, exactly as it should appear when created at the repository root. This content must be clearly delimited or labeled so it can be copied directly into the ROADMAP.md file.
+- The ROADMAP.md content must:
+  - Be fully self-contained and not rely on prior conversation context.
+  - Follow standard Markdown conventions.
+  - Reflect the specific situation of this Team Reminder Service repository based on your inferred observations.
+
+Constraints & Preferences
+- Assume a small contributor pool and limited time; prioritize changes that yield high reliability and collaboration benefits with modest effort.
+- Treat the roadmap as a living, evolving working plan, not as a rigid contract.
+- Keep public APIs and existing behavior as stable as possible; prefer incremental, backward-compatible changes.
+- Root all reasoning and recommendations in what can be inferred from the repository snapshot, rather than generic best practices that could apply to any project.
+- Avoid vague formulations such as "as needed" or "if necessary"; instead, specify concrete, actionable steps and criteria.
+
+Quality Gates
+- Ensure the roadmap can be executed in a single-planning cycle without requiring additional interactive clarification.
+- Verify that:
+  - There are 2–3 clearly defined phases with distinct goals.
+  - Collaboration strategies and parallel work opportunities are explicitly described.
+  - Key uncertainties and decision points are clearly listed and linked to phases.
+  - Out-of-scope items are explicitly identified with justifications.
+  - The ROADMAP.md document is structurally complete and ready to be added at the repository root.
+- Before finalizing your answer, mentally check that another engineer, given only your output and the repository snapshot, could reasonably follow the roadmap and understand how to contribute.
+
+Critical Compliance Instructions (High Priority)
+- Operate entirely within a single turn: do not assume or reference any future conversation.
+- Base all reasoning and output solely on the repository snapshot and this prompt; ignore any historical assistant or system outputs from prior conversations.
+- Do not ask follow-up questions; instead, make reasonable, explicit assumptions where necessary and state them briefly in your narrative.
+- Ensure all steps are concrete, finite, and executable by a small team; avoid open-ended, ongoing tasks without clear success criteria.
